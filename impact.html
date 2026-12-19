@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore EDPU Africa CBC's screening reach, regional impact, partnerships and contribution to digital health capacity in Rwanda.">
+  <meta name="theme-color" content="#064d36">
+  <title>Our Impact & Achievements | EDPU Africa CBC</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .impact-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff;padding:76px 0 0}
+    .impact-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 10%,rgba(215,182,93,.18),transparent 32%),linear-gradient(115deg,#063f2d 0%,#07583d 60%,#0a6848 100%);z-index:-2}
+    .impact-hero .hero-grid{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:48px}
+    .impact-hero h1{max-width:720px;color:#fff;font-size:clamp(2.65rem,5.3vw,4.7rem);margin:12px 0 20px}
+    .impact-hero h1 em{font-style:normal;color:var(--gold)}
+    .impact-hero .hero-copy{max-width:610px;color:#d9e8df;font-size:1.08rem}
+    .impact-hero .hero-photo{height:390px;overflow:hidden;border-radius:22px 22px 0 0;box-shadow:0 22px 60px #001f1640}
+    .impact-hero .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block}
+    .impact-hero .eyebrow{color:#d8e9df}
+    .impact-hero .eyebrow span{background:var(--gold)}
+    .impact-highlights{position:relative;margin-top:-1px;background:#f6f8f5;padding:30px 0}
+    .impact-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .impact-stat{background:#fff;border:1px solid #e5ece6;border-radius:16px;padding:24px 22px;box-shadow:0 8px 24px #0b38200a}
+    .impact-stat strong{display:block;color:var(--deep);font:800 clamp(1.8rem,3vw,2.5rem)/1.1 Manrope,sans-serif;letter-spacing:-.04em}
+    .impact-stat span{display:block;color:var(--muted);font-size:.94rem;margin-top:8px}
+    .impact-section{padding:82px 0}
+    .impact-section.soft{background:#f4f7f3}
+    .impact-section.dark{background:var(--deep);color:#fff}
+    .impact-section.dark p{color:#d1e0d7}
+    .impact-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:34px}
+    .impact-heading h2{margin:10px 0 0}
+    .impact-heading>p{max-width:520px;margin:0}
+    .map-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:30px;align-items:center}
+    .map-frame{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 38px #123b230b}
+    .map-frame img{display:block;width:100%;height:auto;max-height:570px;object-fit:contain}
+    .map-frame figcaption{font-size:.83rem;color:var(--muted);margin:12px 4px 0}
+    .region-list{display:grid;gap:10px}
+    .region-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+    .region-row span{color:#46574e;font-weight:600}
+    .region-row strong{font:800 1.12rem Manrope,sans-serif;color:var(--deep);font-variant-numeric:tabular-nums}
+    .region-total{background:var(--deep);color:#fff;border-radius:14px;padding:19px 18px;margin-top:5px}
+    .region-total span{display:block;color:#d3e5da;font-size:.88rem}
+    .region-total strong{display:block;font:800 2rem Manrope,sans-serif;margin-top:3px}
+    .achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .achievement-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;height:100%}
+    .achievement-card .number{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e9f3ec;color:var(--green);font-weight:800;margin-bottom:17px}
+    .achievement-card h3{margin-bottom:9px}
+    .achievement-card p{margin:0;font-size:.96rem}
+    .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+    .field-photo{border-radius:18px;overflow:hidden;min-height:320px;background:#e6eee8}
+    .field-photo img{display:block;width:100%;height:100%;min-height:320px;object-fit:cover}
+    .field-copy{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px}
+    .outcome-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+    .outcome{border:1px solid #ffffff2b;background:#ffffff0c;border-radius:15px;padding:22px}
+    .outcome strong{font:800 clamp(2rem,4vw,3rem) Manrope,sans-serif;color:var(--gold);display:block}
+    .outcome span{display:block;color:#e1ece5;margin-top:4px}
+    .verification-note{font-size:.82rem;color:#c7d9ce!important;margin:18px 0 0}
+    .partners-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+    .partners-panel img{width:100%;height:auto;max-height:180px;object-fit:contain}
+    .impact-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(120deg,#07543a,#0a704b);border-radius:20px;padding:34px 38px;color:#fff}
+    .impact-cta p{color:#d7e7de;margin:7px 0 0}
+    .impact-cta .btn{white-space:nowrap}
+    @media(max-width:900px){.impact-hero .hero-grid,.map-layout,.field-grid,.partners-panel{grid-template-columns:1fr}.impact-hero .hero-photo{height:330px}.impact-stats{grid-template-columns:repeat(2,1fr)}.achievement-grid{grid-template-columns:repeat(2,1fr)}.impact-heading{display:block}.impact-heading>p{margin-top:16px}}
+    @media(max-width:600px){.impact-hero{padding-top:54px}.impact-hero .hero-grid{gap:28px}.impact-hero .hero-photo{height:245px;margin:0 -2px}.impact-section{padding:58px 0}.impact-stats,.achievement-grid,.outcome-grid{grid-template-columns:1fr 1fr}.impact-stat{padding:18px 15px}.impact-stat span{font-size:.86rem}.map-frame{padding:10px}.field-copy{padding:24px}.impact-cta{display:block;padding:26px}.impact-cta .btn{display:inline-flex;margin-top:18px}.region-row{padding:13px}.partners-panel{padding:20px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="topbar"><div class="container topbar-inner"><span>EDPU Digital Clinic · Kigali, Rwanda</span><div>Monday–Friday: 8AM–5PM<span class="top-sep">·</span><a href="tel:+250789640067">+250 789 640 067</a><span class="top-sep">·</span><a href="mailto:info@edpuafrica.rw">info@edpuafrica.rw</a></div></div></div>
+  <div class="container nav-wrap"><a class="brand" href="index.html" aria-label="EDPU Africa home"><img src="images/edpu-logo.png" alt="EDPU Africa logo"></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><i></i><i></i><i></i></button>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="aboutus.html">Who we are</a><a href="edputech.html">Our technology</a><a class="active" href="impact.html">Our impact</a><a href="faq.html">FAQs</a><a href="careers.html">Careers</a><a href="newsroom.html">Newsroom</a><a class="nav-cta" href="contactus.html">Contact us ↗</a></nav>
+  </div>
+</header>
+<main>
+  <section class="impact-hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="crumb" style="color:#cfe1d6"><a href="index.html">Home</a> <span>/</span> Our impact</div>
+        <div class="eyebrow"><span></span> IMPACT & ACHIEVEMENTS</div>
+        <h1>Progress measured in <em>healthier communities.</em></h1>
+        <p class="hero-copy">From community-based screening to digital health capacity building, EDPU Africa is working to make early detection and prevention more accessible across Rwanda.</p>
+      </div>
+      <div class="hero-photo"><img src="images/ourvision.jpg" alt="EDPU Africa mobile digital clinic vehicle supporting community outreach"></div>
+    </div>
+  </section>
+
+  <section class="impact-highlights" aria-label="EDPU Africa impact highlights">
+    <div class="container impact-stats">
+      <article class="impact-stat"><strong>66,386</strong><span>Screenings represented in the latest supplied regional map</span></article>
+      <article class="impact-stat"><strong>2,450+</strong><span>Screening sites nationwide, as reported by EDPU</span></article>
+      <article class="impact-stat"><strong>5</strong><span>Provinces and Kigali represented in the map</span></article>
+      <article class="impact-stat"><strong>2021</strong><span>EDPU Africa CBC established in Rwanda</span></article>
+    </div>
+  </section>
+
+  <section class="impact-section">
+    <div class="container">
+      <div class="impact-heading">
+        <div><div class="eyebrow"><span></span> OUR REACH ACROSS RWANDA</div><h2>Screening activity,<br><em>province by province.</em></h2></div>
+        <p>The regional figures below are transcribed from the latest map supplied for the website. The map is displayed in full so its geographic labels and figures remain visible.</p>
+      </div>
+      <div class="map-layout">
+        <figure class="map-frame">
+          <img src="images/Map-Numbers-Updated-16-12-26.jpeg" alt="Map of Rwanda showing EDPU screening figures by region: Northern 11,706; Western 7,553; Kigali 16,143; Eastern 15,470; Southern 15,514.">
+          <figcaption>Source: EDPU Africa regional screening map supplied 16 December 2026.</figcaption>
+        </figure>
+        <div class="region-list" aria-label="Screening totals by region">
+          <div class="region-row"><span>Northern Province</span><strong>11,706</strong></div>
+          <div class="region-row"><span>Western Province</span><strong>7,553</strong></div>
+          <div class="region-row"><span>Kigali</span><strong>16,143</strong></div>
+          <div class="region-row"><span>Eastern Province</span><strong>15,470</strong></div>
+          <div class="region-row"><span>Southern Province</span><strong>15,514</strong></div>
+          <div class="region-total"><span>Total shown across the five regions</span><strong>66,386</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact-section soft">
+    <div class="container">
+      <div class="impact-heading">
+        <div><div class="eyebrow"><span></span> KEY ACHIEVEMENTS</div><h2>Impact beyond<br><em>the screening encounter.</em></h2></div>
+        <p>EDPU's supplied materials describe achievements in service delivery, professional capacity, collaboration and the use of digital health information.</p>
+      </div>
+      <div class="achievement-grid">
+        <article class="achievement-card"><div class="number">01</div><h3>Expanded screening access</h3><p>More than 66,000 screenings reported across over 2,450 sites nationwide, reaching communities in urban and rural areas.</p></article>
+        <article class="achievement-card"><div class="number">02</div><h3>Healthcare workforce training</h3><p>Delivered training in digital health solutions to healthcare professionals, supporting stronger capacity in the health sector.</p></article>
+        <article class="achievement-card"><div class="number">03</div><h3>Strategic partnerships</h3><p>Established partnerships with the Government of Rwanda and local insurers to support access to preventive healthcare services.</p></article>
+        <article class="achievement-card"><div class="number">04</div><h3>Digital Personal Health Records</h3><p>Generated digital Personal Health Records to help make screening information available to individuals and relevant care providers.</p></article>
+        <article class="achievement-card"><div class="number">05</div><h3>Public health insights</h3><p>Generated anonymized dashboards to support organizational reporting and public health insights.</p></article>
+        <article class="achievement-card"><div class="number">06</div><h3>Mobile community outreach</h3><p>Used the EDPU Digital Clinic approach to bring screening services closer to workplaces and communities.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact-section">
+    <div class="container field-grid">
+      <div class="field-photo"><img src="images/Staff11.jpg" alt="EDPU Africa team members at a health programme event"></div>
+      <div class="field-copy">
+        <div class="eyebrow"><span></span> PEOPLE & PARTNERSHIPS</div>
+        <h2>Working together to strengthen <em>prevention.</em></h2>
+        <p>EDPU Africa's work is supported by collaboration with public institutions, local insurers, healthcare professionals and communities. The organisation's materials also highlight training and digital tools as part of its contribution to preventive healthcare.</p>
+        <p>These partnerships and capacity-building activities complement screening delivery and help strengthen the wider ecosystem for early detection.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact-section dark">
+    <div class="container">
+      <div class="impact-heading">
+        <div><div class="eyebrow"><span></span> REPORTED OPERATIONAL OUTCOMES</div><h2>Technology supporting<br><em>more efficient screening.</em></h2></div>
+        <p>EDPU's supplied materials report the following changes associated with AI integration.</p>
+      </div>
+      <div class="outcome-grid">
+        <div class="outcome"><strong>100%</strong><span>Reduction in diagnostic costs, as stated in the supplied EDPU materials</span></div>
+        <div class="outcome"><strong>30%</strong><span>Decrease in diagnostic time, as stated in the supplied EDPU materials</span></div>
+      </div>
+      <p class="verification-note">Publication check: confirm the definitions, comparison baseline, measurement period and supporting evidence for these reported outcomes before using them as public performance claims.</p>
+    </div>
+  </section>
+
+  <section class="impact-section soft">
+    <div class="container">
+      <div class="partners-panel">
+        <div><div class="eyebrow"><span></span> COLLABORATION</div><h2>Partnerships that help move prevention forward.</h2><p>EDPU's supplied partner artwork is retained here as part of the organisation's impact story.</p></div>
+        <img src="images/partners_OG.jpg" alt="EDPU Africa partner and collaborator logos">
+      </div>
+    </div>
+  </section>
+
+  <section class="impact-section" style="padding-top:0">
+    <div class="container">
+      <div class="impact-cta"><div><h2 style="color:#fff;margin:0">Be part of a healthier future.</h2><p>Connect with EDPU Africa to learn about screening, partnerships and community programmes.</p></div><a class="btn light" href="contactus.html">Connect with EDPU Africa ↗</a></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-about"><a class="footer-brand" href="index.html"><img src="images/footer-logo.png" alt="EDPU Africa"></a><p>Advancing early detection and prevention of non-communicable diseases through accessible, AI-supported screening solutions.</p><div class="footer-lena">LENA · Live Early, Nurture Always.</div></div>
+    <div><h3>Explore</h3><a href="index.html">Home</a><a href="aboutus.html">Who we are</a><a href="edputech.html">Our technology</a><a href="impact.html">Our impact</a></div>
+    <div><h3>More</h3><a href="faq.html">Frequently asked questions</a><a href="careers.html">Careers</a><a href="newsroom.html">Newsroom</a><a href="privacy.html">Privacy policy</a><a href="contactus.html">Contact us</a></div>
+    <div><h3>Get in touch</h3><p>EDPU Digital Clinic<br>Kigali, Rwanda</p><a href="tel:+250789640067">+250 789 640 067</a><a href="mailto:info@edpuafrica.rw">info@edpuafrica.rw</a><p>Monday–Friday<br>8:00 AM–5:00 PM</p></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year">2026</span> EDPU Africa CBC. All rights reserved.</span><span>Rwanda · Africa</span></div>
+</div></footer>
+<script src="js/site.js"></script>
+</body>
+</html>

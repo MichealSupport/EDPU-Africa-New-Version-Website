@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="News, field updates and media from EDPU Africa CBC: preventive healthcare, NCD screening and digital health in Rwanda.">
+  <meta name="theme-color" content="#064d36">
+  <title>Newsroom & Media | EDPU Africa CBC</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .news-hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(105deg,rgba(3,52,36,.94),rgba(3,52,36,.72) 55%,rgba(3,52,36,.28)),url('images/news-header.jpg') center 43%/cover no-repeat;padding:88px 0 90px}
+    .news-hero:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,var(--lime),var(--gold))}
+    .news-hero h1{max-width:780px;color:#fff;font-size:clamp(2.7rem,5.5vw,4.8rem);margin:12px 0 18px}
+    .news-hero h1 em{font-style:normal;color:var(--gold)}
+    .news-hero p{max-width:680px;color:#e0eee5;font-size:1.08rem}
+    .news-hero .eyebrow{color:#d7eadc}
+    .news-intro{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}
+    .news-intro h2{margin:8px 0 10px}
+    .news-intro p{max-width:610px;margin:0}
+    .news-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:16px;background:#f3f7f3;border:1px solid var(--line);border-radius:12px;margin-bottom:28px}
+    .news-tools input,.news-tools select{font:inherit;color:var(--ink);background:#fff;border:1px solid #d7e2da;border-radius:8px;padding:12px 14px;min-height:46px}
+    .news-tools input{flex:1;min-width:220px}
+    .news-tools select{min-width:160px}
+    .filter-pills{display:flex;gap:7px;flex-wrap:wrap}
+    .filter-pill{border:1px solid #cbdccf;background:#fff;color:var(--deep);border-radius:30px;padding:10px 15px;font:700 .84rem 'DM Sans',sans-serif;cursor:pointer}
+    .filter-pill.active,.filter-pill:hover{background:var(--green);border-color:var(--green);color:#fff}
+    .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+    .news-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 8px 26px #103d240c;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+    .news-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px #103d2417}
+    .news-image{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#e8f0e9}
+    .news-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+    .news-card:hover .news-image img{transform:scale(1.035)}
+    .image-arrow{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--deep);font-size:1.1rem;box-shadow:0 4px 14px #0002}
+    .news-card-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+    .news-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#718077;font-size:.73rem;font-weight:700;flex-wrap:wrap;margin-bottom:13px}
+    .news-category{color:var(--green);background:#eaf4ec;border-radius:30px;padding:5px 9px;text-transform:uppercase;letter-spacing:.06em;font-size:.65rem}
+    .news-card h2{font-size:1.13rem;line-height:1.35;letter-spacing:-.02em;margin:0 0 12px}
+    .news-card h2 a:hover{color:var(--green)}
+    .news-card p{font-size:.9rem;line-height:1.65;margin:0 0 14px}
+    .news-card .text-link{margin-top:auto;font-size:.88rem}
+    .news-empty{display:none;padding:42px;text-align:center;background:#f5f8f5;border-radius:12px;color:var(--muted)}
+    .media-feature{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+    .media-video{overflow:hidden;border-radius:14px;background:#0b241a;box-shadow:0 18px 45px #123d251f}
+    .media-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#102d20}
+    .media-copy h2{margin:9px 0 16px}
+    .media-copy p{font-size:1rem}
+    .media-note{font-size:.82rem;color:var(--muted);margin-top:14px}
+    .news-dialog{width:min(760px,calc(100% - 28px));max-height:88vh;border:0;border-radius:16px;padding:0;box-shadow:0 25px 80px #001b12aa}
+    .news-dialog::backdrop{background:#061d14b8;backdrop-filter:blur(3px)}
+    .dialog-top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+    .dialog-close{border:0;background:#edf4ee;color:var(--deep);border-radius:50%;width:38px;height:38px;font-size:1.3rem;cursor:pointer}
+    .dialog-body{padding:22px}
+    .dialog-body img{width:100%;max-height:370px;object-fit:contain;background:#f2f6f2;border-radius:10px;margin-bottom:20px}
+    .dialog-body h2{font-size:1.7rem}
+    .dialog-date{color:var(--green);font-weight:700;font-size:.82rem;margin-bottom:14px}
+    @media(max-width:900px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-feature{gap:28px}}
+    @media(max-width:680px){.news-hero{padding:65px 0}.news-intro{display:block}.news-grid{grid-template-columns:1fr}.news-tools{align-items:stretch}.filter-pills{width:100%}.news-tools input,.news-tools select{width:100%}.media-feature{grid-template-columns:1fr}.news-card-body{padding:20px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="topbar"><div class="container topbar-inner"><span>EDPU Digital Clinic · Kigali, Rwanda</span><div>Monday–Friday: 8AM–5PM<span class="top-sep">·</span><a href="tel:+250789640067">+250 789 640 067</a><span class="top-sep">·</span><a href="mailto:info@edpuafrica.rw">info@edpuafrica.rw</a></div></div></div>
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="EDPU Africa home"><img src="images/edpu-logo.png" alt="EDPU Africa logo"></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><i></i><i></i><i></i></button>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="aboutus.html">Who we are</a><a href="edputech.html">Our technology</a><a href="impact.html">Our impact</a><a href="faq.html">FAQs</a><a href="careers.html">Careers</a><a class="active" href="newsroom.html">Newsroom</a><a class="nav-cta" href="contactus.html">Contact us ↗</a></nav>
+  </div>
+</header>
+<main>
+  <section class="news-hero"><div class="container">
+    <div class="eyebrow"><span></span> NEWSROOM & MEDIA</div>
+    <h1>Stories from the work of <em>prevention.</em></h1>
+    <p>Updates from EDPU Africa's screening activities, community outreach, partnerships and engagement across Rwanda's health ecosystem.</p>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="news-intro"><div><div class="eyebrow"><span></span> LATEST STORIES & UPDATES</div><h2>From the field</h2><p>Explore highlights from our workplace wellness programmes, mobile clinic activities and participation in health-sector events.</p></div></div>
+    <div class="news-tools" aria-label="Filter newsroom stories">
+      <div class="filter-pills" role="group" aria-label="Filter by category">
+        <button class="filter-pill active" type="button" data-category="all" aria-pressed="true">All stories</button>
+        <button class="filter-pill" type="button" data-category="NCDs Screening" aria-pressed="false">NCD screening</button>
+        <button class="filter-pill" type="button" data-category="Updates" aria-pressed="false">Updates & events</button>
+      </div>
+      <input id="news-search" type="search" placeholder="Search stories..." aria-label="Search newsroom stories">
+      <select id="news-year" aria-label="Filter by year"><option value="all">All years</option><option value="2025">2025</option><option value="2024">2024</option></select>
+    </div>
+    <div class="news-grid" id="news-grid">
+      <article class="news-card" data-category="NCDs Screening" data-year="2025" data-search="ncd risk screening at the rwanda broadcasting agency (rba) edpu africa conducted ncd risk screening at rba as part of the wellness at the workplace programme, supporting employees to better understand their health risks and the value of early detection. ncds screening">
+      <a class="news-image" href="#news-detail-1" data-open-news="1" aria-label="Read NCD risk screening at the Rwanda Broadcasting Agency (RBA)">
+        <img src="images/newsroom/post1.jpg" alt="NCD risk screening at the Rwanda Broadcasting Agency (RBA)" loading="lazy"><span class="image-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="news-card-body"><div class="news-meta"><span class="news-category">NCDs Screening</span><span>March 11, 2025</span></div>
+        <h2><a href="#news-detail-1" data-open-news="1">NCD risk screening at the Rwanda Broadcasting Agency (RBA)</a></h2>
+        <p>EDPU Africa conducted NCD risk screening at RBA as part of the Wellness at the Workplace programme, supporting employees to better understand their health risks and the value of early detection.</p><a class="text-link" href="#news-detail-1" data-open-news="1">View update <span aria-hidden="true">→</span></a>
+      </div>
+    </article><article class="news-card" data-category="NCDs Screening" data-year="2025" data-search="workplace wellness screening at the rwanda agriculture board (rab) the edpu africa team carried out ncd risk screening for staff at the rwanda agriculture board under the annual wellness at the workplace programme. ncds screening">
+      <a class="news-image" href="#news-detail-2" data-open-news="2" aria-label="Read Workplace wellness screening at the Rwanda Agriculture Board (RAB)">
+        <img src="images/newsroom/post2.jpg" alt="Workplace wellness screening at the Rwanda Agriculture Board (RAB)" loading="lazy"><span class="image-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="news-card-body"><div class="news-meta"><span class="news-category">NCDs Screening</span><span>April 1, 2025</span></div>
+        <h2><a href="#news-detail-2" data-open-news="2">Workplace wellness screening at the Rwanda Agriculture Board (RAB)</a></h2>
+        <p>The EDPU Africa team carried out NCD risk screening for staff at the Rwanda Agriculture Board under the annual Wellness at the Workplace programme.</p><a class="text-link" href="#news-detail-2" data-open-news="2">View update <span aria-hidden="true">→</span></a>
+      </div>
+    </article><article class="news-card" data-category="NCDs Screening" data-year="2025" data-search="preventive health screening at minict edpu africa delivered non-communicable disease risk screening at rwanda's ministry of ict and innovation, bringing preventive health services closer to the workplace. ncds screening">
+      <a class="news-image" href="#news-detail-3" data-open-news="3" aria-label="Read Preventive health screening at MINICT">
+        <img src="images/newsroom/post3.jpg" alt="Preventive health screening at MINICT" loading="lazy"><span class="image-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="news-card-body"><div class="news-meta"><span class="news-category">NCDs Screening</span><span>June 10, 2025</span></div>
+        <h2><a href="#news-detail-3" data-open-news="3">Preventive health screening at MINICT</a></h2>
+        <p>EDPU Africa delivered non-communicable disease risk screening at Rwanda's Ministry of ICT and Innovation, bringing preventive health services closer to the workplace.</p><a class="text-link" href="#news-detail-3" data-open-news="3">View update <span aria-hidden="true">→</span></a>
+      </div>
+    </article><article class="news-card" data-category="NCDs Screening" data-year="2025" data-search="ncd screening at the national identification agency (nida) edpu africa conducted ncd risk screening at the national identification agency, supporting awareness and early identification of potential health risks. ncds screening">
+      <a class="news-image" href="#news-detail-4" data-open-news="4" aria-label="Read NCD screening at the National Identification Agency (NIDA)">
+        <img src="images/newsroom/post4.jpg" alt="NCD screening at the National Identification Agency (NIDA)" loading="lazy"><span class="image-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="news-card-body"><div class="news-meta"><span class="news-category">NCDs Screening</span><span>April 15, 2025</span></div>
+        <h2><a href="#news-detail-4" data-open-news="4">NCD screening at the National Identification Agency (NIDA)</a></h2>
+        <p>EDPU Africa conducted NCD risk screening at the National Identification Agency, supporting awareness and early identification of potential health risks.</p><a class="text-link" href="#news-detail-4" data-open-news="4">View update <span aria-hidden="true">→</span></a>
+      </div>
+    </article><article class="news-card" data-category="NCDs Screening" data-year="2024" data-search="supporting workplace wellness at mineduc edpu supported the implementation of the ministry of public service and labour's wellness at the workplace programme at the ministry of education. ncds screening">
+      <a class="news-image" href="#news-detail-5" data-open-news="5" aria-label="Read Supporting workplace wellness at MINEDUC">
+        <img src="images/newsroom/post5.jpg" alt="Supporting workplace wellness at MINEDUC" loading="lazy"><span class="image-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="news-card-body"><div class="news-meta"><span class="news-category">NCDs Screening</span><span>April 3, 2024</span></div>
+        <h2><a href="#news-detail-5" data-open-news="5">Supporting workplace wellness at MINEDUC</a></h2>
+        <p>EDPU supported the implementation of the Ministry of Public Service and Labour's Wellness at the Workplace programme at the Ministry of Education.</p><a class="text-link" href="#news-detail-5" data-open-news="5">View update <span aria-hidden="true">→</span></a>
+      </div>
+    </article><article class="news-card" data-category="Updates" data-year="2025" data-search="edpu africa: preventive healthcare on the move edpu africa's mobile clinic brings non-communicable disease screening services directly to people at workplaces and in communities. updates">
+      <a class="news-image" href="#news-detail-6" data-open-news="6" aria-label="Read EDPU Africa: preventive healthcare on the move">
+        <img src="images/newsroom/post6.jpg" alt="EDPU Africa: preventive healthcare on the move" loading="lazy"><span class="image-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="news-card-body"><div class="news-meta"><span class="news-category">Updates</span><span>April 26, 2025</span></div>
+        <h2><a href="#news-detail-6" data-open-news="6">EDPU Africa: preventive healthcare on the move</a></h2>
+        <p>EDPU Africa's mobile clinic brings non-communicable disease screening services directly to people at workplaces and in communities.</p><a class="text-link" href="#news-detail-6" data-open-news="6">View update <span aria-hidden="true">→</span></a>
+      </div>
+    </article><article class="news-card" data-category="NCDs Screening" data-year="2025" data-search="health on the move: screening outreach in rwamagana district edpu africa's mobile clinic visited rwamagana district to conduct ncd risk screening for staff members at local secondary schools. the outreach highlights the importance of awareness, education and proactive care. ncds screening">
+      <a class="news-image" href="#news-detail-7" data-open-news="7" aria-label="Read Health on the move: screening outreach in Rwamagana District">
+        <img src="images/newsroom/post7.jpg" alt="Health on the move: screening outreach in Rwamagana District" loading="lazy"><span class="image-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="news-card-body"><div class="news-meta"><span class="news-category">NCDs Screening</span><span>May 15, 2025</span></div>
+        <h2><a href="#news-detail-7" data-open-news="7">Health on the move: screening outreach in Rwamagana District</a></h2>
+        <p>EDPU Africa's mobile clinic visited Rwamagana District to conduct NCD risk screening for staff members at local secondary schools. The outreach highlights the importance of awareness, education and proactive care.</p><a class="text-link" href="#news-detail-7" data-open-news="7">View update <span aria-hidden="true">→</span></a>
+      </div>
+    </article><article class="news-card" data-category="NCDs Screening" data-year="2025" data-search="advancing preventive health at the rwanda development board (rdb) edpu africa carried out ncd risk screening for staff at the rwanda development board. the team appreciated the warm reception and active participation of employees. ncds screening">
+      <a class="news-image" href="#news-detail-8" data-open-news="8" aria-label="Read Advancing preventive health at the Rwanda Development Board (RDB)">
+        <img src="images/newsroom/post8.jpg" alt="Advancing preventive health at the Rwanda Development Board (RDB)" loading="lazy"><span class="image-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="news-card-body"><div class="news-meta"><span class="news-category">NCDs Screening</span><span>May 26, 2025</span></div>
+        <h2><a href="#news-detail-8" data-open-news="8">Advancing preventive health at the Rwanda Development Board (RDB)</a></h2>
+        <p>EDPU Africa carried out NCD risk screening for staff at the Rwanda Development Board. The team appreciated the warm reception and active participation of employees.</p><a class="text-link" href="#news-detail-8" data-open-news="8">View update <span aria-hidden="true">→</span></a>
+      </div>
+    </article><article class="news-card" data-category="Updates" data-year="2025" data-search="edpu africa at the al amal palliative care exhibition edpu africa's chief medical officer visited the al amal exhibition, an opportunity to engage with the wider health community and learn from work in palliative care. updates">
+      <a class="news-image" href="#news-detail-9" data-open-news="9" aria-label="Read EDPU Africa at the AL AMAL Palliative Care exhibition">
+        <img src="images/newsroom/post10.jpg" alt="EDPU Africa at the AL AMAL Palliative Care exhibition" loading="lazy"><span class="image-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="news-card-body"><div class="news-meta"><span class="news-category">Updates</span><span>February 17, 2025</span></div>
+        <h2><a href="#news-detail-9" data-open-news="9">EDPU Africa at the AL AMAL Palliative Care exhibition</a></h2>
+        <p>EDPU Africa's Chief Medical Officer visited the AL AMAL exhibition, an opportunity to engage with the wider health community and learn from work in palliative care.</p><a class="text-link" href="#news-detail-9" data-open-news="9">View update <span aria-hidden="true">→</span></a>
+      </div>
+    </article><article class="news-card" data-category="NCDs Screening" data-year="2025" data-search="yearly ncd risk screening at the national institute of statistics of rwanda (nisr) edpu africa returned to the national institute of statistics of rwanda for its yearly ncd risk screening initiative for staff. ncds screening">
+      <a class="news-image" href="#news-detail-10" data-open-news="10" aria-label="Read Yearly NCD risk screening at the National Institute of Statistics of Rwanda (NISR)">
+        <img src="images/newsroom/post9.jpg" alt="Yearly NCD risk screening at the National Institute of Statistics of Rwanda (NISR)" loading="lazy"><span class="image-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="news-card-body"><div class="news-meta"><span class="news-category">NCDs Screening</span><span>July 24, 2025</span></div>
+        <h2><a href="#news-detail-10" data-open-news="10">Yearly NCD risk screening at the National Institute of Statistics of Rwanda (NISR)</a></h2>
+        <p>EDPU Africa returned to the National Institute of Statistics of Rwanda for its yearly NCD risk screening initiative for staff.</p><a class="text-link" href="#news-detail-10" data-open-news="10">View update <span aria-hidden="true">→</span></a>
+      </div>
+    </article><article class="news-card" data-category="Updates" data-year="2024" data-search="edpu africa at the 3rd africa healthtech summit edpu africa participated in the 3rd edition of the africa healthtech summit, focused on exploring investment opportunities in african health technology. updates">
+      <a class="news-image" href="#news-detail-11" data-open-news="11" aria-label="Read EDPU Africa at the 3rd Africa HealthTech Summit">
+        <img src="images/newsroom/post11.jpg" alt="EDPU Africa at the 3rd Africa HealthTech Summit" loading="lazy"><span class="image-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="news-card-body"><div class="news-meta"><span class="news-category">Updates</span><span>October 29, 2024</span></div>
+        <h2><a href="#news-detail-11" data-open-news="11">EDPU Africa at the 3rd Africa HealthTech Summit</a></h2>
+        <p>EDPU Africa participated in the 3rd Edition of the Africa HealthTech Summit, focused on exploring investment opportunities in African health technology.</p><a class="text-link" href="#news-detail-11" data-open-news="11">View update <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    </div>
+    <div class="news-empty" id="news-empty" role="status">No stories match those filters. Try another search or select a different category.</div>
+  </div></section>
+
+  <section class="section soft"><div class="container media-feature">
+    <div class="media-video"><video controls preload="metadata" poster="Videos/ELV_thumb.jpg" playsinline><source src="Videos/ELV.mp4" type="video/mp4">Your browser does not support the video element.</video></div>
+    <div class="media-copy"><div class="eyebrow"><span></span> WATCH & LEARN</div><h2>EDPU Africa in the community</h2><p>See the EDPU Digital Clinic and its preventive screening work through this video from the original EDPU media library.</p><p class="media-note">Use the video controls to play, pause or view full screen.</p></div>
+  </div></section>
+
+  <section class="quote-band"><div class="container"><div><h2>IMENYE URAMBE! Prevention starts with awareness.</h2><p>LENA · Live Early, Nurture Always.</p></div><a class="btn light" href="contactus.html">Connect with EDPU Africa ↗</a></div></section>
+</main>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-about"><a class="footer-brand" href="index.html"><img src="images/footer-logo.png" alt="EDPU Africa"></a><p>Advancing early detection and prevention of non-communicable diseases through accessible, AI-supported screening solutions.</p><div class="footer-lena">LENA · Live Early, Nurture Always.</div></div>
+    <div><h3>Explore</h3><a href="index.html">Home</a><a href="aboutus.html">Who we are</a><a href="edputech.html">Our technology</a><a href="impact.html">Our impact</a></div>
+    <div><h3>More</h3><a href="faq.html">Frequently asked questions</a><a href="careers.html">Careers</a><a href="newsroom.html">Newsroom</a><a href="privacy.html">Privacy policy</a><a href="contactus.html">Contact us</a></div>
+    <div><h3>Get in touch</h3><p>EDPU Digital Clinic<br>Kigali, Rwanda</p><a href="tel:+250789640067">+250 789 640 067</a><a href="mailto:info@edpuafrica.rw">info@edpuafrica.rw</a><p>Monday–Friday<br>8:00 AM–5:00 PM</p></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year">2026</span> EDPU Africa CBC. All rights reserved.</span><span>Rwanda · Africa</span></div>
+</div></footer>
+<dialog class="news-dialog" id="news-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-top"><span class="news-meta">EDPU AFRICA · NEWSROOM</span><button class="dialog-close" type="button" aria-label="Close story">×</button></div>
+  <div class="dialog-body"><img id="dialog-image" src="" alt=""><div class="dialog-date" id="dialog-date"></div><h2 id="dialog-title"></h2><p id="dialog-description"></p></div>
+</dialog>
+<script src="assets/js/site.js"></script>
+<script>
+const newsroomStories = [{"id": 1, "title": "NCD risk screening at the Rwanda Broadcasting Agency (RBA)", "category": "NCDs Screening", "year": "2025", "date": "March 11, 2025", "img": "post1.jpg", "description": "EDPU Africa conducted NCD risk screening at RBA as part of the Wellness at the Workplace programme, supporting employees to better understand their health risks and the value of early detection."}, {"id": 2, "title": "Workplace wellness screening at the Rwanda Agriculture Board (RAB)", "category": "NCDs Screening", "year": "2025", "date": "April 1, 2025", "img": "post2.jpg", "description": "The EDPU Africa team carried out NCD risk screening for staff at the Rwanda Agriculture Board under the annual Wellness at the Workplace programme."}, {"id": 3, "title": "Preventive health screening at MINICT", "category": "NCDs Screening", "year": "2025", "date": "June 10, 2025", "img": "post3.jpg", "description": "EDPU Africa delivered non-communicable disease risk screening at Rwanda's Ministry of ICT and Innovation, bringing preventive health services closer to the workplace."}, {"id": 4, "title": "NCD screening at the National Identification Agency (NIDA)", "category": "NCDs Screening", "year": "2025", "date": "April 15, 2025", "img": "post4.jpg", "description": "EDPU Africa conducted NCD risk screening at the National Identification Agency, supporting awareness and early identification of potential health risks."}, {"id": 5, "title": "Supporting workplace wellness at MINEDUC", "category": "NCDs Screening", "year": "2024", "date": "April 3, 2024", "img": "post5.jpg", "description": "EDPU supported the implementation of the Ministry of Public Service and Labour's Wellness at the Workplace programme at the Ministry of Education."}, {"id": 6, "title": "EDPU Africa: preventive healthcare on the move", "category": "Updates", "year": "2025", "date": "April 26, 2025", "img": "post6.jpg", "description": "EDPU Africa's mobile clinic brings non-communicable disease screening services directly to people at workplaces and in communities."}, {"id": 7, "title": "Health on the move: screening outreach in Rwamagana District", "category": "NCDs Screening", "year": "2025", "date": "May 15, 2025", "img": "post7.jpg", "description": "EDPU Africa's mobile clinic visited Rwamagana District to conduct NCD risk screening for staff members at local secondary schools. The outreach highlights the importance of awareness, education and proactive care."}, {"id": 8, "title": "Advancing preventive health at the Rwanda Development Board (RDB)", "category": "NCDs Screening", "year": "2025", "date": "May 26, 2025", "img": "post8.jpg", "description": "EDPU Africa carried out NCD risk screening for staff at the Rwanda Development Board. The team appreciated the warm reception and active participation of employees."}, {"id": 9, "title": "EDPU Africa at the AL AMAL Palliative Care exhibition", "category": "Updates", "year": "2025", "date": "February 17, 2025", "img": "post10.jpg", "description": "EDPU Africa's Chief Medical Officer visited the AL AMAL exhibition, an opportunity to engage with the wider health community and learn from work in palliative care."}, {"id": 10, "title": "Yearly NCD risk screening at the National Institute of Statistics of Rwanda (NISR)", "category": "NCDs Screening", "year": "2025", "date": "July 24, 2025", "img": "post9.jpg", "description": "EDPU Africa returned to the National Institute of Statistics of Rwanda for its yearly NCD risk screening initiative for staff."}, {"id": 11, "title": "EDPU Africa at the 3rd Africa HealthTech Summit", "category": "Updates", "year": "2024", "date": "October 29, 2024", "img": "post11.jpg", "description": "EDPU Africa participated in the 3rd Edition of the Africa HealthTech Summit, focused on exploring investment opportunities in African health technology."}];
+const cards = [...document.querySelectorAll('.news-card')];
+const categoryButtons = [...document.querySelectorAll('.filter-pill')];
+const yearSelect = document.getElementById('news-year');
+const searchInput = document.getElementById('news-search');
+const emptyState = document.getElementById('news-empty');
+let category = 'all';
+function applyNewsFilters(){
+  const q = searchInput.value.trim().toLowerCase();
+  let shown = 0;
+  cards.forEach(card => {
+    const matchCategory = category === 'all' || card.dataset.category === category;
+    const matchYear = yearSelect.value === 'all' || card.dataset.year === yearSelect.value;
+    const matchSearch = !q || card.dataset.search.includes(q);
+    const visible = matchCategory && matchYear && matchSearch;
+    card.hidden = !visible;
+    if(visible) shown++;
+  });
+  emptyState.style.display = shown ? 'none' : 'block';
+}
+categoryButtons.forEach(button => button.addEventListener('click',()=>{
+  category = button.dataset.category;
+  categoryButtons.forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  applyNewsFilters();
+}));
+yearSelect.addEventListener('change',applyNewsFilters);
+searchInput.addEventListener('input',applyNewsFilters);
+const dialog = document.getElementById('news-dialog');
+function openStory(id){
+  const story = newsroomStories.find(item=>item.id===Number(id));
+  if(!story) return;
+  document.getElementById('dialog-image').src = 'images/newsroom/'+story.img;
+  document.getElementById('dialog-image').alt = story.title;
+  document.getElementById('dialog-date').textContent = story.date+' · '+story.category;
+  document.getElementById('dialog-title').textContent = story.title;
+  document.getElementById('dialog-description').textContent = story.description;
+  if(typeof dialog.showModal === 'function') dialog.showModal();
+}
+document.querySelectorAll('[data-open-news]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();openStory(link.dataset.openNews);}));
+document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+</script>
+</body>
+</html>
